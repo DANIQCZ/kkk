@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="cs">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kolo štěstí</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div id="app">
+      <div id="wheel-area">
+        <div id="wheel-container">
+          <canvas id="wheel" aria-label="Kolo štěstí" role="img"></canvas>
+          <div id="pointer" aria-hidden="true"></div>
+          <div id="hint-text">
+            <div class="line big">Click to spin</div>
+            <div class="line small">or press Ctrl+Enter</div>
+          </div>
+        </div>
+        <div class="controls-under">
+          <button id="spinBtn" class="primary">Roztočit</button>
+          <button id="shuffleBtn" class="ghost">Zamíchat</button>
+          <button id="sortBtn" class="ghost">Seřadit A→Z</button>
+        </div>
+      </div>
+
+      <aside id="sidebar">
+        <div class="panel">
+          <div class="panel-head">
+            <div class="title">Entries</div>
+          </div>
+          <textarea id="entriesInput" placeholder="Jméno na každý řádek…" spellcheck="false">CS
+CS
+CS
+Rakashu
+KAJINKA
+NEPORAZITELNY
+CS
+NIKOLKA
+CS
+Rakashu
+SKULL</textarea>
+
+          <div class="force">
+            <label for="forceInput">100% drop</label>
+            <input id="forceInput" type="text" placeholder="Zadej jméno pro jistou výhru" />
+            <button id="clearForce" class="ghost small">Vymazat</button>
+          </div>
+        </div>
+        <div class="version">Verze 1.0</div>
+      </aside>
+    </div>
+
+    <div id="resultModal" class="modal hidden" aria-hidden="true" role="dialog" aria-labelledby="winnerTitle">
+      <div class="modal-backdrop"></div>
+      <div class="modal-content">
+        <div class="modal-header">
+          <div id="winnerTitle">We have a winner!</div>
+          <button id="closeModal" class="icon" aria-label="Zavřít">×</button>
+        </div>
+        <div class="modal-body">
+          <div id="winnerName">—</div>
+        </div>
+        <div class="modal-actions">
+          <button id="closeBtn" class="ghost">Close</button>
+          <button id="removeOneBtn" class="warning">Remove</button>
+          <button id="removeAllBtn" class="danger">Remove all instances</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
