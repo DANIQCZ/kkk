@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kolo štěstí</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app">
+    <main class="stage">
+      <div class="wheel-wrap" id="wheelWrap">
+        <canvas id="wheel" aria-label="Kolo štěstí" role="img"></canvas>
+        <div class="wheel-overlay" id="wheelOverlay">Klikni pro roztočení<br/>nebo stiskni Ctrl + Enter</div>
+        <!-- Pointer is drawn on canvas; this overlay is for click handling -->
+        <button id="spinBtn" class="spin-button" aria-label="Roztočit kolo">↻</button>
+      </div>
+    </main>
+
+    <aside class="sidebar">
+      <div class="panel">
+        <div class="panel-header">
+          <h2>Jména</h2>
+          <div class="actions">
+            <button id="shuffleBtn" title="Zamíchat">Zamíchat</button>
+            <button id="sortBtn" title="Seřadit">Seřadit</button>
+          </div>
+        </div>
+        <textarea id="entries" spellcheck="false" placeholder="Každé jméno na nový řádek..."></textarea>
+        <div class="forced">
+          <label for="forcedInput">100% drop (vynucený výherce)</label>
+          <input id="forcedInput" type="text" placeholder="Napiš jméno…" />
+        </div>
+        <div class="controls">
+          <button id="spinBtn2" class="primary">Roztočit</button>
+          <button id="clearResultsBtn">Smazat výsledky</button>
+        </div>
+      </div>
+
+      <div class="panel results">
+        <div class="panel-header">
+          <h2>Výsledky</h2>
+          <span id="countBadge" class="badge">0</span>
+        </div>
+        <ol id="resultsList"></ol>
+      </div>
+    </aside>
+  </div>
+
+  <div class="modal" id="winnerModal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+    <div class="modal-content" role="document">
+      <div class="modal-header">
+        <h3>Máme výherce!</h3>
+        <button id="closeModalBtn" class="icon">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="winner-name" id="winnerName">—</div>
+      </div>
+      <div class="modal-actions">
+        <button id="removeOneBtn" class="danger">Odebrat</button>
+        <button id="removeAllBtn" class="danger">Odebrat všechny výskyty</button>
+        <button id="closeModalBtn2">Zavřít</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./script.js"></script>
+</body>
+</html>
